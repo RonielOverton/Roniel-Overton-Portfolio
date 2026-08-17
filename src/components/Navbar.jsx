@@ -187,7 +187,7 @@ const Navbar = () => {
 
               <div className="flex items-center justify-between my-4 w-full sm:w-[80%]">
                 <a
-                  href="https://www.linkedin.com/in/clint-briley-50056920a/"
+                  href="https://www.linkedin.com/in/roniel-overton/"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -196,7 +196,7 @@ const Navbar = () => {
                   </div>
                 </a>
                 <a
-                  href="https://github.com/fireclint"
+                  href="https://github.com/RonielOverton"
                   target="_blank"
                   rel="noreferrer"
                 >
