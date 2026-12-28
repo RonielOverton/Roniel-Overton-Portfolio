@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, VT323 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -12,6 +12,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | Web Developer`, template: `%s | ${site.name}` },
   description: site.description,
+  openGraph: { type: "website", siteName: site.name },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#dde0e2" },
+    { media: "(prefers-color-scheme: dark)", color: "#121416" },
+  ],
 };
 
 // Runs before first paint so the page never flashes the wrong theme.

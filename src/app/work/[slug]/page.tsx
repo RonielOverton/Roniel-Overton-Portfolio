@@ -11,7 +11,11 @@ export const generateStaticParams = () => Object.keys(caseStudies).map((slug) =>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug);
-  return { title: project.name, description: project.summary };
+  return {
+    title: project.name,
+    description: project.summary,
+    alternates: { canonical: `/work/${project.slug}` },
+  };
 }
 
 function Screenshot({ shot, name, priority }: { shot: Shot; name?: string; priority?: boolean }) {
