@@ -212,14 +212,19 @@ const Navbar = () => {
                     <AiOutlineMail />
                   </div>
                 </Link>
-                <Link href="/resume">
+                <a
+                  href="/Roniel_Overton_Resume.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Resume (PDF)"
+                >
                   <div
                     onClick={() => setNav(!nav)}
                     className="rounded-full shadow-lg shadow-gray-400 p-3 cursor-pointer hover:scale-105 ease-in duration-300"
                   >
                     <BsFillPersonLinesFill />
                   </div>
-                </Link>
+                </a>
 
               </div>
             </div>
