@@ -8,7 +8,7 @@ export function ProjectTile({ project, large = false, className = "" }: Props) {
   const { slug, name, status, summary, image } = project;
   return (
     <article
-      className={`group relative flex flex-col overflow-hidden rounded-lg border border-line bg-panel has-[a]:hover:border-ink ${
+      className={`tile group relative flex flex-col overflow-hidden rounded-lg border border-line bg-panel has-[a]:hover:border-ink ${
         large ? "md:col-span-4 md:row-span-2" : "md:col-span-2"
       } ${className}`}
     >
@@ -24,6 +24,8 @@ export function ProjectTile({ project, large = false, className = "" }: Props) {
             fill
             sizes={large ? "(min-width: 768px) 750px, 100vw" : "(min-width: 768px) 370px, 100vw"}
             className="object-cover object-top"
+            // Same name as the screenshot on the project page, so one moves into the other.
+            style={{ viewTransitionName: `shot-${slug}` }}
           />
         </div>
       )}

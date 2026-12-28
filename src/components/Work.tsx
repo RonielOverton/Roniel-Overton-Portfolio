@@ -12,7 +12,7 @@ export function Work() {
         <ProjectTile project={getProject("rto-119")} />
         <ProjectTile project={getProject("discogs-record-scanner")} />
         <ProjectTile project={getProject("ratie-mate")} />
-        <article className="flex flex-col rounded-lg border border-line p-5 md:col-span-2">
+        <article className="tile flex flex-col rounded-lg border border-line p-5 md:col-span-2">
           <h3 className="text-xl">Overtone</h3>
           <span className="text-sm text-muted">In development</span>
           <p className="mt-2 text-muted">

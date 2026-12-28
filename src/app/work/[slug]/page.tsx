@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: project.name, description: project.summary };
 }
 
-function Screenshot({ shot, priority }: { shot: Shot; priority?: boolean }) {
+function Screenshot({ shot, name, priority }: { shot: Shot; name?: string; priority?: boolean }) {
   return (
     <figure>
       <Image
@@ -25,6 +25,7 @@ function Screenshot({ shot, priority }: { shot: Shot; priority?: boolean }) {
         priority={priority}
         sizes="(min-width: 1152px) 1088px, 100vw"
         className="w-full rounded-lg border border-line"
+        style={{ viewTransitionName: name }}
       />
       {shot.caption && <figcaption className="mt-3 text-muted">{shot.caption}</figcaption>}
     </figure>
@@ -65,7 +66,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {project.image && (
         <div className="mt-10">
-          <Screenshot shot={project.image} priority />
+          <Screenshot shot={project.image} name={`shot-${slug}`} priority />
         </div>
       )}
 
