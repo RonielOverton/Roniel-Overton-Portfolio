@@ -1,3 +1,4 @@
+import { About } from "@/components/About";
 import { Intro } from "@/components/Intro";
 import { Work } from "@/components/Work";
 
@@ -6,6 +7,7 @@ export default function Home() {
     <>
       <Intro />
       <Work />
+      <About />
     </>
   );
 }
