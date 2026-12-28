@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { AiOutlineMail } from "react-icons/ai";
 import { BsFillPersonLinesFill } from "react-icons/bs";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
@@ -6,6 +6,31 @@ import { HiOutlineChevronDoubleUp } from "react-icons/hi";
 import Link from "next/link";
 
 const Contact = () => {
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!res.ok) {
+        const { error } = await res.json().catch(() => ({}));
+        throw new Error(error);
+      }
+      form.reset();
+      setStatus("sent");
+    } catch (err) {
+      setError(err.message || "Your message could not be sent.");
+      setStatus("error");
+    }
+  };
+
   return (
     <div id="contact" className=" w-full lg:h-screen">
       <div className=" max-w-[1240px] m-auto py-14 w-full text-center">
@@ -76,49 +101,95 @@ const Contact = () => {
           {/* right */}
           <div className=" col-span-3 w-full h-auto shadow-xl shadow-gray-400 rounded-xl lg:p-4">
             <div className="p-4">
-              <form>
+              <form onSubmit={handleSubmit}>
                 <div className=" grid md:grid-cols-2 gap-4 w-full py-2">
                   <div className=" flex flex-col">
-                    <label className=" uppercase text-sm py-2">Name</label>
+                    <label htmlFor="name" className=" uppercase text-sm py-2">Name</label>
                     <input
+                      id="name"
+                      name="name"
                       className=" border-2 rounded-lg p-3 flex border-gray-300"
                       type="text"
+                      maxLength={100}
+                      required
                     />
                   </div>
                   <div className=" flex flex-col">
-                    <label className=" uppercase text-sm py-2">
+                    <label htmlFor="phone" className=" uppercase text-sm py-2">
                       Phone Number
                     </label>
                     <input
+                      id="phone"
+                      name="phone"
                       className=" border-2 rounded-lg p-3 flex border-gray-300"
-                      type="text"
+                      type="tel"
+                      maxLength={40}
                     />
                   </div>
                 </div>
                 <div className=" flex flex-col py-2">
-                  <label className=" uppercase text-sm py-2">Email</label>
+                  <label htmlFor="email" className=" uppercase text-sm py-2">Email</label>
                   <input
+                    id="email"
+                    name="email"
                     className=" border-2 rounded-lg p-3 flex border-gray-300"
                     type="email"
+                    maxLength={200}
+                    required
                   />
                 </div>
                 <div className=" flex flex-col py-2">
-                  <label className=" uppercase text-sm py-2">Subject</label>
+                  <label htmlFor="subject" className=" uppercase text-sm py-2">Subject</label>
                   <input
+                    id="subject"
+                    name="subject"
                     className=" border-2 rounded-lg p-3 flex border-gray-300"
                     type="text"
+                    maxLength={150}
                   />
                 </div>
                 <div className=" flex flex-col py-2">
-                  <label className=" uppercase text-sm py-2">Message</label>
+                  <label htmlFor="message" className=" uppercase text-sm py-2">Message</label>
                   <textarea
+                    id="message"
+                    name="message"
                     className=" border-2 rounded-lg p-3 border-gray-300"
+                    maxLength={5000}
+                    required
                     rows="10"
                   ></textarea>
                 </div>
-                <button className=" w-full p-4 text-gray-100 mt-4">
-                  Send Message
+                {/* Hidden from people; bots that fill it in are ignored */}
+                <input
+                  className="hidden"
+                  type="text"
+                  name="leave_blank"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+                <button
+                  disabled={status === "sending"}
+                  className=" w-full p-4 text-gray-100 mt-4 disabled:opacity-60"
+                >
+                  {status === "sending" ? "Sending..." : "Send Message"}
                 </button>
+                <div role="status" className="pt-4">
+                  {status === "sent" && (
+                    <p className="text-green-700">
+                      Thanks! Your message was sent.
+                    </p>
+                  )}
+                  {status === "error" && (
+                    <p className="text-red-700">
+                      {error} You can also email me at{" "}
+                      <a className="underline" href="mailto:ronielo86@gmail.com">
+                        ronielo86@gmail.com
+                      </a>
+                      .
+                    </p>
+                  )}
+                </div>
               </form>
             </div>
           </div>
