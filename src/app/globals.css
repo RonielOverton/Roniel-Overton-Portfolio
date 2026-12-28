@@ -35,7 +35,6 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
   body {
@@ -131,11 +130,5 @@
   from {
     opacity: 0.3;
     translate: 0 2rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
   }
 }
