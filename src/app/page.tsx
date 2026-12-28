@@ -2,8 +2,8 @@ import { site } from "@/lib/site";
 
 export default function Home() {
   return (
-    <main>
-      <h1>{site.name}</h1>
-    </main>
+    <div className="wrap py-16">
+      <h1 className="text-5xl">{site.name}</h1>
+    </div>
   );
 }
