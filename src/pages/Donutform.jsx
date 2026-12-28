@@ -30,10 +30,7 @@ const RatieMate = () => {
             Donut Form is a Angular Project that Ive completed in my Angular
             online course from Ultimate Courses
           </p>
-          <a href="https://frontend-ratiemate.onrender.com/" target="_blank">
-            <button className=" px-8 py-2 mt-4 mr-8">Demo</button>
-          </a>
-          <a href="https://github.com/RatieMateCapstone" target="_blank">
+          <a href="https://github.com/RonielOverton/Donut-Form" target="_blank">
             <button className=" px-8 py-2 mt-4">Code</button>
           </a>
         </div>
