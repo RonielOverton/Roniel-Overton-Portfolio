@@ -1,1 +1,76 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #dde0e2;
+  --panel: #eceef0;
+  --ink: #15181b;
+  --muted: #4b5359;
+  --line: #b9bfc4;
+  --accent: #b8270f;
+  --on-accent: #ffffff;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121416;
+  --panel: #1c1f22;
+  --ink: #eceef0;
+  --muted: #a3abb2;
+  --line: #363b40;
+  --accent: #ff6a4d;
+  --on-accent: #15181b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+  }
+  h1, h2, h3 {
+    font-stretch: 118%;
+    text-wrap: balance;
+    @apply font-bold tracking-tight;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center rounded-md border border-ink px-5 font-semibold transition-colors hover:bg-ink hover:text-bg;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-on-accent hover:border-ink;
+  }
+  .link {
+    @apply underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
