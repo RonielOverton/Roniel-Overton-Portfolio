@@ -66,4 +66,67 @@ export const caseStudies: Record<string, CaseStudy> = {
       caption: "Samples with their waveforms, showing which ones are already on the MPC.",
     },
   },
+  "rto-119": {
+    links: [{ label: "View the code", href: "https://github.com/RonielOverton/DBX119-plugin" }],
+    sections: [
+      {
+        title: "What it is",
+        body: [
+          "One knob runs from infinite compression on the left, through 1:1 in the middle, to 1:2 expansion on the right. It works as a VST3 plugin or as a standalone app.",
+        ],
+      },
+      {
+        title: "What I built",
+        body: ["The sound processing is a header-only DSP core based on the original unit's manual and schematic."],
+      },
+      {
+        title: "How I keep it accurate",
+        body: [
+          "More than 2,000 automated DSP checks run in GitHub Actions, which also builds the VST3 for Windows and macOS.",
+        ],
+      },
+      {
+        title: "Trademark",
+        body: ["dbx is a trademark of Harman International. This project is not affiliated with or endorsed by dbx or Harman."],
+      },
+    ],
+  },
+  "discogs-record-scanner": {
+    links: [],
+    sections: [
+      {
+        title: "The idea",
+        body: ["One album can have many pressings, and telling them apart by hand is slow. This app is being built to find the right one from a photo."],
+      },
+      {
+        title: "Built so far",
+        body: [
+          "The camera screen scans barcodes live and captures the cover.",
+          "A backend proxy on Vercel handles Discogs OAuth 1.0a sign-in, which keeps the secrets out of the app.",
+        ],
+      },
+      {
+        title: "How I test it",
+        body: ["Jest and Vitest cover the units. Maestro runs end-to-end tests on an Android emulator in GitHub Actions."],
+      },
+    ],
+  },
+  "ratie-mate": {
+    links: [
+      { label: "Open the demo", href: "https://frontend-ratiemate.onrender.com/" },
+      { label: "View the code", href: "https://github.com/RatieMateCapstone" },
+    ],
+    sections: [
+      {
+        title: "What it is",
+        body: [
+          "A full-stack movie rating app, and our final project at LEARN Academy. I built it with Tori Calkins, Adrian Ramirez and Ilene Varela-Zul.",
+        ],
+      },
+      {
+        title: "My part",
+        body: ["I focused on the Rails backend and connected the rating features to the React interface."],
+      },
+    ],
+  },
 };
