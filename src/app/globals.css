@@ -68,6 +68,9 @@
   .link {
     @apply underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent;
   }
+  .field {
+    @apply mt-1.5 block w-full rounded-md border border-muted bg-panel px-3.5 py-2.5 font-normal text-ink;
+  }
 }
 
 @layer components {
