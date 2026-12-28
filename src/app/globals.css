@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #dde0e2;
+  --panel: #eceef0;
+  --ink: #15181b;
+  --muted: #4b5359;
+  --line: #b9bfc4;
+  --accent: #b8270f;
+  --on-accent: #ffffff;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121416;
+  --panel: #1c1f22;
+  --ink: #eceef0;
+  --muted: #a3abb2;
+  --line: #363b40;
+  --accent: #ff6a4d;
+  --on-accent: #15181b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-lcd: var(--font-vt323), monospace;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+  }
+  h1, h2, h3 {
+    font-stretch: 118%;
+    text-wrap: balance;
+    @apply font-bold tracking-tight;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center rounded-md border border-ink px-5 font-semibold transition-colors hover:bg-ink hover:text-bg;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-on-accent hover:border-ink;
+  }
+  .link {
+    @apply underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent;
+  }
+  .field {
+    @apply mt-1.5 block w-full rounded-md border border-muted bg-panel px-3.5 py-2.5 font-normal text-ink;
+  }
+}
+
+@layer components {
+  /* The hardware stays dark in both themes. */
+  .deck {
+    background: linear-gradient(#34393e, #24282c);
+    box-shadow: inset 0 1px 0 #ffffff26, 0 24px 48px -24px #00000080;
+    @apply rounded-xl p-4 sm:p-5;
+  }
+  .lcd {
+    background: #a9c3b4;
+    color: #17251d;
+    box-shadow: inset 0 2px 8px #00000059;
+    @apply font-lcd rounded-sm px-3 py-1.5 text-2xl leading-none;
+  }
+  .pad {
+    background: linear-gradient(#5b6268, #474d53);
+    box-shadow: inset 0 1px 0 #ffffff33, 0 4px 0 #15181b;
+    touch-action: manipulation;
+    @apply flex aspect-square cursor-pointer items-end rounded-md p-2 text-left text-xs font-medium text-white select-none sm:text-sm;
+  }
+  .pad:focus-visible {
+    outline-color: #ffffff;
+  }
+  .pad[data-on="true"] {
+    background: linear-gradient(#ff7a5e, #e8573a);
+    box-shadow: 0 0 28px #ff6a4d99, 0 1px 0 #15181b;
+    color: #15181b;
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pad {
+    transition: background 160ms, box-shadow 160ms, transform 60ms;
+  }
+  /* Smooth movement between pages, in browsers that support it. */
+  @view-transition {
+    navigation: auto;
+  }
+  .tile img {
+    transition: scale 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tile:hover img {
+    scale: 1.03;
+  }
+  /* Tiles settle in as they scroll into view. */
+  @supports (animation-timeline: view()) {
+    .tile {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.3;
+    translate: 0 2rem;
+  }
+}
