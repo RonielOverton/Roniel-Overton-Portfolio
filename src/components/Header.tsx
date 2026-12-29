@@ -7,7 +7,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <div className="wrap flex min-h-16 flex-wrap items-center justify-between">
-        <a href="/" className="flex min-h-11 items-center font-display text-lg font-semibold">
+        <a href="/" className="flex min-h-11 min-w-11 items-center font-display text-lg font-semibold">
           <span className="sm:hidden" aria-hidden="true">RO</span>
           <span className="sr-only sm:not-sr-only">{site.name}</span>
         </a>
