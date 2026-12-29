@@ -5,7 +5,15 @@ export const alt = "Roniel Overton, web developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+// Fetched once at build time, like the site's other fonts.
+async function displayFont() {
+  const css = await fetch("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600").then((r) => r.text());
+  const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1];
+  if (!url) throw new Error("Could not find the Barlow font file");
+  return fetch(url).then((r) => r.arrayBuffer());
+}
+
+export default async function OpenGraphImage() {
   const lit = [1, 6, 8, 15];
   return new ImageResponse(
     (
@@ -47,6 +55,6 @@ export default function OpenGraphImage() {
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts: [{ name: "Barlow Semi Condensed", data: await displayFont() }] },
   );
 }

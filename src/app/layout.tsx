@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, VT323 } from "next/font/google";
+import { Barlow, Barlow_Semi_Condensed, VT323 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
+const barlow = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-barlow" });
+const barlowSemi = Barlow_Semi_Condensed({ subsets: ["latin"], weight: "600", variable: "--font-barlow-semi" });
 const vt323 = VT323({ subsets: ["latin"], weight: "400", variable: "--font-vt323" });
 
 export const metadata: Metadata = {
@@ -30,7 +31,7 @@ document.documentElement.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${vt323.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${barlow.variable} ${barlowSemi.variable} ${vt323.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

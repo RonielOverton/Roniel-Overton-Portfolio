@@ -29,7 +29,8 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-display: var(--font-barlow-semi), var(--font-barlow), sans-serif;
   --font-lcd: var(--font-vt323), monospace;
 }
 
@@ -41,9 +42,8 @@
     @apply bg-bg text-ink font-sans antialiased;
   }
   h1, h2, h3 {
-    font-stretch: 118%;
     text-wrap: balance;
-    @apply font-bold tracking-tight;
+    @apply font-display font-semibold;
   }
   p {
     text-wrap: pretty;

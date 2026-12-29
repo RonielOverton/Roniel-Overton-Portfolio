@@ -46,7 +46,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article className="wrap py-10 sm:py-16">
       <a className="link inline-flex min-h-11 items-center" href="/#work">All work</a>
-      <h1 className="mt-4 text-[clamp(2.2rem,6vw,4rem)] leading-[1.05]">{project.name}</h1>
+      <h1 className="mt-4 text-[clamp(2.4rem,6.6vw,4.4rem)] leading-[1.05]">{project.name}</h1>
       <p className="mt-4 max-w-2xl text-xl text-muted">{project.summary}</p>
       {study.links.length > 0 && (
         <div className="mt-6 flex flex-wrap gap-3">
