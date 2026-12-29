@@ -25,14 +25,14 @@ export default async function OpenGraphImage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: 72,
-          background: "#121416",
-          color: "#eceef0",
+          background: "#141413",
+          color: "#f0eeea",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", width: 580 }}>
           <div style={{ fontSize: 88, lineHeight: 1.05 }}>{site.name}</div>
-          <div style={{ fontSize: 36, marginTop: 28, color: "#a3abb2" }}>Web, mobile and desktop apps</div>
-          <div style={{ fontSize: 30, marginTop: 20, color: "#ff6a4d" }}>ronieloverton.com</div>
+          <div style={{ fontSize: 36, marginTop: 28, color: "#aca8a0" }}>Web, mobile and desktop apps</div>
+          <div style={{ fontSize: 30, marginTop: 20, color: "#d9b352" }}>ronieloverton.com</div>
         </div>
         <div
           style={{
@@ -42,14 +42,14 @@ export default async function OpenGraphImage() {
             height: 436,
             gap: 12,
             padding: 14,
-            borderRadius: 18,
-            background: "#2b3035",
+            borderRadius: 8,
+            background: "#2b2a27",
           }}
         >
           {Array.from({ length: 16 }, (_, i) => (
             <div
               key={i}
-              style={{ width: 93, height: 93, borderRadius: 10, background: lit.includes(i) ? "#ff6a4d" : "#50575d" }}
+              style={{ width: 93, height: 93, borderRadius: 4, background: lit.includes(i) ? "#d9b352" : "#48463f" }}
             />
           ))}
         </div>

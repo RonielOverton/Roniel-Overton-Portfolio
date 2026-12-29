@@ -62,7 +62,7 @@ export function ContactForm() {
         <div role="status" className="mt-4 min-h-6">
           {status === "sent" && <p className="font-medium">Thanks! Your message was sent.</p>}
           {status === "error" && (
-            <p className="font-medium text-accent">
+            <p className="font-medium text-accent-ink">
               {error} You can also email me at{" "}
               <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.
             </p>

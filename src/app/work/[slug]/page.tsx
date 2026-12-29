@@ -28,7 +28,7 @@ function Screenshot({ shot, name, priority }: { shot: Shot; name?: string; prior
         height={shot.height}
         priority={priority}
         sizes="(min-width: 1152px) 1088px, 100vw"
-        className="w-full rounded-lg border border-line"
+        className="w-full rounded-sm border border-line"
         style={{ viewTransitionName: name }}
       />
       {shot.caption && <figcaption className="mt-3 text-muted">{shot.caption}</figcaption>}
