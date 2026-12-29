@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export function Intro() {
   return (
-    <section className="wrap grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+    <section className="wrap grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-[1fr_26rem] lg:gap-16">
       <div>
         <h1 className="text-[clamp(2.6rem,6.6vw,4.7rem)] leading-[1.05]">I build software, and I make beats.</h1>
         <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">
