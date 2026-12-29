@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
+/* Gold comes from the RTO Beats store. Light mode needs a darker gold for text and outlines. */
 :root {
   color-scheme: light;
-  --bg: #dde0e2;
-  --panel: #eceef0;
-  --ink: #15181b;
-  --muted: #4b5359;
-  --line: #b9bfc4;
-  --accent: #b8270f;
-  --on-accent: #ffffff;
+  --bg: #e5e4e0;
+  --panel: #f1f0ed;
+  --ink: #1a1917;
+  --muted: #56524a;
+  --line: #bebab1;
+  --accent: #d9b352;
+  --accent-ink: #74550a;
+  --on-accent: #141413;
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #121416;
-  --panel: #1c1f22;
-  --ink: #eceef0;
-  --muted: #a3abb2;
-  --line: #363b40;
-  --accent: #ff6a4d;
-  --on-accent: #15181b;
+  --bg: #141413;
+  --panel: #1e1d1b;
+  --ink: #f0eeea;
+  --muted: #aca8a0;
+  --line: #3a3834;
+  --accent-ink: #d9b352;
 }
 
 @theme inline {
@@ -28,8 +29,10 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-display: var(--font-barlow-semi), var(--font-barlow), sans-serif;
   --font-lcd: var(--font-vt323), monospace;
 }
 
@@ -40,16 +43,19 @@
   body {
     @apply bg-bg text-ink font-sans antialiased;
   }
+  /* Long words break instead of pushing the page wider when text is enlarged. */
+  h1, h2, h3, p {
+    overflow-wrap: anywhere;
+  }
   h1, h2, h3 {
-    font-stretch: 118%;
     text-wrap: balance;
-    @apply font-bold tracking-tight;
+    @apply font-display font-semibold;
   }
   p {
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid var(--accent-ink);
     outline-offset: 3px;
   }
 }
@@ -59,52 +65,68 @@
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
   .btn {
-    @apply inline-flex min-h-11 items-center rounded-md border border-ink px-5 font-semibold transition-colors hover:bg-ink hover:text-bg;
+    @apply inline-flex min-h-11 items-center rounded-[3px] border border-ink px-5 font-semibold transition-colors hover:bg-ink hover:text-bg;
   }
   .btn-primary {
     @apply border-accent bg-accent text-on-accent hover:border-ink;
   }
   .link {
-    @apply underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent;
+    @apply underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent-ink;
   }
   .field {
-    @apply mt-1.5 block w-full rounded-md border border-muted bg-panel px-3.5 py-2.5 font-normal text-ink;
+    @apply mt-1.5 block w-full rounded-[3px] border border-muted bg-panel px-3.5 py-2.5 font-normal text-ink;
   }
 }
 
 @layer components {
   /* The hardware stays dark in both themes. */
   .deck {
-    background: linear-gradient(#34393e, #24282c);
-    box-shadow: inset 0 1px 0 #ffffff26, 0 24px 48px -24px #00000080;
-    @apply rounded-xl p-4 sm:p-5;
+    background: #2b2a27;
+    @apply rounded-md p-4 text-[#f0eeea] sm:p-5;
   }
   .lcd {
     background: #a9c3b4;
     color: #17251d;
-    box-shadow: inset 0 2px 8px #00000059;
-    @apply font-lcd rounded-sm px-3 py-1.5 text-2xl leading-none;
+    @apply font-lcd rounded-xs px-3 py-1.5 text-2xl leading-none;
   }
   .pad {
-    background: linear-gradient(#5b6268, #474d53);
-    box-shadow: inset 0 1px 0 #ffffff33, 0 4px 0 #15181b;
+    background: #48463f;
+    box-shadow: 0 3px 0 #181715;
     touch-action: manipulation;
-    @apply flex aspect-square cursor-pointer items-end rounded-md p-2 text-left text-xs font-medium text-white select-none sm:text-sm;
+    @apply flex aspect-square cursor-pointer items-end rounded-[3px] p-2 text-left text-xs font-medium text-white select-none sm:text-sm;
   }
-  .pad:focus-visible {
+  .deck-btn {
+    @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[3px] border border-[#77736a] px-3 font-semibold hover:border-white;
+  }
+  .step {
+    background: #48463f;
+    touch-action: manipulation;
+    @apply h-8 cursor-pointer rounded-xs border-b-2 border-transparent;
+  }
+  /* The first step of each beat is lighter, to count by. */
+  .step:nth-child(4n + 1) {
+    background: #6a665b;
+  }
+  .step[aria-pressed="true"] {
+    background: var(--accent);
+  }
+  .step[data-now="true"] {
+    border-color: #ffffff;
+  }
+  .deck :focus-visible {
     outline-color: #ffffff;
   }
   .pad[data-on="true"] {
-    background: linear-gradient(#ff7a5e, #e8573a);
-    box-shadow: 0 0 28px #ff6a4d99, 0 1px 0 #15181b;
-    color: #15181b;
-    transform: translateY(3px);
+    background: var(--accent);
+    box-shadow: 0 1px 0 #181715;
+    color: #141413;
+    transform: translateY(2px);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .pad {
-    transition: background 160ms, box-shadow 160ms, transform 60ms;
+    transition: background 160ms, color 160ms, box-shadow 160ms, transform 60ms;
   }
   /* Smooth movement between pages, in browsers that support it. */
   @view-transition {

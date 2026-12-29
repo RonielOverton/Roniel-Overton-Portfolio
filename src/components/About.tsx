@@ -17,7 +17,7 @@ export function About() {
           alt="Roniel Overton smiling, wearing glasses and a red T-shirt"
           width={300}
           height={400}
-          className="mt-6 w-52 rounded-lg lg:w-72"
+          className="mt-6 w-52 rounded-sm lg:w-72"
         />
       </div>
       <div>

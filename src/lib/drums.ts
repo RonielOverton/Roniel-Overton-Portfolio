@@ -2,6 +2,7 @@
 let ctx: AudioContext | undefined;
 let out: AudioNode;
 let noise: AudioBuffer;
+let startAt = 0; // when the next sound should start, on the audio clock
 
 function audio() {
   if (!ctx) {
@@ -28,7 +29,7 @@ function envelope(ac: AudioContext, at: number, level: number, length: number) {
 
 function tone(type: OscillatorType, from: number, to: number, level: number, length: number, cutoff = 12000) {
   const ac = audio();
-  const at = ac.currentTime;
+  const at = Math.max(startAt, ac.currentTime);
   const osc = ac.createOscillator();
   const filter = ac.createBiquadFilter();
   filter.frequency.value = cutoff;
@@ -42,7 +43,7 @@ function tone(type: OscillatorType, from: number, to: number, level: number, len
 
 function hiss(type: BiquadFilterType, cutoff: number, level: number, length: number, delay = 0) {
   const ac = audio();
-  const at = ac.currentTime + delay;
+  const at = Math.max(startAt, ac.currentTime) + delay;
   const source = ac.createBufferSource();
   const filter = ac.createBiquadFilter();
   source.buffer = noise;
@@ -77,3 +78,28 @@ export const pads: Pad[] = [
   { id: "A03", name: "Hat", play: () => hiss("highpass", 7500, 0.4, 0.06) },
   { id: "A04", name: "Open hat", play: () => hiss("highpass", 7000, 0.35, 0.35) },
 ];
+
+/** The audio clock, in seconds. Starts the audio engine, so call it from a click or key press. */
+export const audioTime = () => audio().currentTime;
+
+export function playAt(pad: Pad, time: number) {
+  startAt = time;
+  pad.play();
+  startAt = 0;
+}
+
+export const STEPS = 16;
+
+/** Which steps each pad plays on, by pad id. */
+export type Pattern = Record<string, number[]>;
+
+export const starterBeat: Pattern = {
+  A01: [0, 7, 10],
+  A02: [4, 12],
+  A03: [0, 2, 4, 6, 8, 10, 12],
+  A04: [14],
+  A09: [0, 7],
+  A11: [10],
+  A13: [0],
+  A14: [10],
+};

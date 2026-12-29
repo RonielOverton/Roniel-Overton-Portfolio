@@ -8,13 +8,13 @@ export function ProjectTile({ project, large = false, className = "" }: Props) {
   const { slug, name, status, summary, image } = project;
   return (
     <article
-      className={`tile group relative flex flex-col overflow-hidden rounded-lg border border-line bg-panel has-[a]:hover:border-ink ${
+      className={`tile group relative flex flex-col ${image ? "" : "border-t border-muted"} ${
         large ? "md:col-span-4 md:row-span-2" : "md:col-span-2"
       } ${className}`}
     >
       {image && (
         <div
-          className={`relative overflow-hidden bg-[#121416] ${
+          className={`relative overflow-hidden rounded-sm bg-[#141413] ${
             large ? "aspect-[16/10] md:aspect-auto md:min-h-80 md:flex-1" : "aspect-[2/1]"
           }`}
         >
@@ -29,23 +29,21 @@ export function ProjectTile({ project, large = false, className = "" }: Props) {
           />
         </div>
       )}
-      <div className={large ? "p-5 sm:p-6" : "flex flex-1 flex-col p-5"}>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-          <h3 className={large ? "text-2xl sm:text-3xl" : "text-xl"}>
-            {slug in caseStudies ? (
-              // The link covers the whole tile.
-              <a
-                href={`/work/${slug}`}
-                className="decoration-accent decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0"
-              >
-                {name}
-              </a>
-            ) : (
-              name
-            )}
-          </h3>
-          <span className="text-sm text-muted">{status}</span>
-        </div>
+      <div className="pt-3.5">
+        <h3 className={large ? "text-2xl sm:text-3xl" : "text-xl"}>
+          {slug in caseStudies ? (
+            // The link covers the whole tile.
+            <a
+              href={`/work/${slug}`}
+              className="decoration-accent-ink decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0"
+            >
+              {name}
+            </a>
+          ) : (
+            name
+          )}
+        </h3>
+        <p className="mt-0.5 text-sm text-muted">{status}</p>
         <p className={`mt-2 text-muted ${large ? "text-lg" : ""}`}>{summary}</p>
       </div>
     </article>
