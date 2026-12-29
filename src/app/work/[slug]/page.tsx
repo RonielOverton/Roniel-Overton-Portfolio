@@ -28,7 +28,7 @@ function Screenshot({ shot, name, priority }: { shot: Shot; name?: string; prior
         height={shot.height}
         priority={priority}
         sizes="(min-width: 1152px) 1088px, 100vw"
-        className="w-full rounded-lg border border-line"
+        className="w-full"
         style={{ viewTransitionName: name }}
       />
       {shot.caption && <figcaption className="mt-3 text-muted">{shot.caption}</figcaption>}
@@ -46,8 +46,8 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <article className="wrap py-10 sm:py-16">
       <a className="link inline-flex min-h-11 items-center" href="/#work">All work</a>
-      <h1 className="mt-4 text-[clamp(2.2rem,6vw,4rem)] leading-[1.05]">{project.name}</h1>
-      <p className="mt-4 max-w-2xl text-xl text-muted">{project.summary}</p>
+      <h1 className="mt-4 text-[clamp(2.5rem,7vw,4.75rem)] leading-none">{project.name}</h1>
+      <p className="mt-4 max-w-2xl text-xl">{project.summary}</p>
       {study.links.length > 0 && (
         <div className="mt-6 flex flex-wrap gap-3">
           {study.links.map((link, i) => (
@@ -57,7 +57,7 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </div>
       )}
-      <dl className="mt-8 grid gap-x-10 gap-y-3 border-y border-line py-5 sm:grid-cols-[auto_1fr]">
+      <dl className="mt-8 grid gap-x-10 gap-y-3 border-y-2 border-ink py-5 sm:grid-cols-[auto_1fr]">
         <div>
           <dt className="font-semibold">Status</dt>
           <dd className="text-muted">{project.status}</dd>
@@ -93,8 +93,8 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       )}
 
-      <p className="mt-16 border-t border-line pt-6 text-xl">
-        Next: <a className="link font-semibold" href={`/work/${next.slug}`}>{next.name}</a>
+      <p className="mt-16 border-t-2 border-ink pt-6 text-xl">
+        Next: <a className="link font-display" href={`/work/${next.slug}`}>{next.name}</a>
       </p>
     </article>
   );
