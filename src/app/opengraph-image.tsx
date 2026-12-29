@@ -7,9 +7,9 @@ export const contentType = "image/png";
 
 // Fetched once at build time, like the site's other fonts.
 async function displayFont() {
-  const css = await fetch("https://fonts.googleapis.com/css2?family=Caprasimo").then((r) => r.text());
+  const css = await fetch("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600").then((r) => r.text());
   const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1];
-  if (!url) throw new Error("Could not find the Caprasimo font file");
+  if (!url) throw new Error("Could not find the Barlow font file");
   return fetch(url).then((r) => r.arrayBuffer());
 }
 
@@ -25,37 +25,36 @@ export default async function OpenGraphImage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: 72,
-          background: "#e8b92e",
-          color: "#191713",
+          background: "#121416",
+          color: "#eceef0",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", width: 580 }}>
           <div style={{ fontSize: 88, lineHeight: 1.05 }}>{site.name}</div>
-          <div style={{ fontSize: 36, marginTop: 28, color: "#191713" }}>Web, mobile and desktop apps</div>
-          <div style={{ fontSize: 30, marginTop: 20, color: "#191713" }}>ronieloverton.com</div>
+          <div style={{ fontSize: 36, marginTop: 28, color: "#a3abb2" }}>Web, mobile and desktop apps</div>
+          <div style={{ fontSize: 30, marginTop: 20, color: "#ff6a4d" }}>ronieloverton.com</div>
         </div>
         <div
           style={{
             display: "flex",
             flexWrap: "wrap",
-            width: 442,
-            height: 442,
+            width: 436,
+            height: 436,
             gap: 12,
             padding: 14,
-            borderRadius: 6,
-            border: "3px solid #191713",
-            background: "#d3d0c6",
+            borderRadius: 18,
+            background: "#2b3035",
           }}
         >
           {Array.from({ length: 16 }, (_, i) => (
             <div
               key={i}
-              style={{ width: 93, height: 93, borderRadius: 4, background: lit.includes(i) ? "#d8432b" : "#4a4740" }}
+              style={{ width: 93, height: 93, borderRadius: 10, background: lit.includes(i) ? "#ff6a4d" : "#50575d" }}
             />
           ))}
         </div>
       </div>
     ),
-    { ...size, fonts: [{ name: "Caprasimo", data: await displayFont() }] },
+    { ...size, fonts: [{ name: "Barlow Semi Condensed", data: await displayFont() }] },
   );
 }

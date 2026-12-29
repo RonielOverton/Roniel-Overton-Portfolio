@@ -11,13 +11,13 @@ export function About() {
   return (
     <section id="about" className="wrap grid gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
       <div>
-        <h2 className="text-4xl sm:text-5xl">About</h2>
+        <h2 className="text-3xl sm:text-4xl">About</h2>
         <Image
           src="/work/roniel.webp"
           alt="Roniel Overton smiling, wearing glasses and a red T-shirt"
           width={300}
           height={400}
-          className="mt-6 w-52 lg:w-72"
+          className="mt-6 w-52 rounded-lg lg:w-72"
         />
       </div>
       <div>
@@ -31,7 +31,7 @@ export function About() {
             tests and continuous integration.
           </p>
         </div>
-        <dl className="mt-10 border-t-2 border-ink">
+        <dl className="mt-10 border-t border-line">
           {skills.map(([area, tools]) => (
             <div key={area} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
               <dt className="font-semibold">{area}</dt>

@@ -54,7 +54,7 @@ export function PadDeck() {
           </button>
         ))}
       </div>
-      <p className="mt-4 hidden text-sm pointer-fine:block">
+      <p className="mt-4 hidden text-sm text-[#c5cbd0] pointer-fine:block">
         Click a pad, then play with keys 1–4, Q–R, A–F and Z–V.
       </p>
     </div>

@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 export function Footer() {
   const link = "link flex min-h-11 items-center";
   return (
-    <footer className="border-t-2 border-ink">
+    <footer className="border-t border-line">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6">
         <p className="text-muted">Roniel Overton, Fairfield, California</p>
         <ul className="flex flex-wrap gap-x-6">

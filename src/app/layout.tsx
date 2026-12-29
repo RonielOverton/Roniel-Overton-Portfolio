@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Caprasimo, Libre_Franklin, VT323 } from "next/font/google";
+import { Barlow, Barlow_Semi_Condensed, VT323 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const caprasimo = Caprasimo({ subsets: ["latin"], weight: "400", variable: "--font-caprasimo" });
-const franklin = Libre_Franklin({ subsets: ["latin"], variable: "--font-franklin" });
+const barlow = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-barlow" });
+const barlowSemi = Barlow_Semi_Condensed({ subsets: ["latin"], weight: "600", variable: "--font-barlow-semi" });
 const vt323 = VT323({ subsets: ["latin"], weight: "400", variable: "--font-vt323" });
 
 export const metadata: Metadata = {
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbf9" },
-    { media: "(prefers-color-scheme: dark)", color: "#1b1814" },
+    { media: "(prefers-color-scheme: light)", color: "#dde0e2" },
+    { media: "(prefers-color-scheme: dark)", color: "#121416" },
   ],
 };
 
@@ -31,7 +31,7 @@ document.documentElement.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${caprasimo.variable} ${franklin.variable} ${vt323.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${barlow.variable} ${barlowSemi.variable} ${vt323.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
