@@ -3,11 +3,11 @@ import { ThemeToggle } from "./ThemeToggle";
 
 // Plain links (not next/link) so the browser's own page transitions can run.
 export function Header() {
-  const link = "flex min-h-11 items-center px-2 underline-offset-4 hover:underline sm:px-3";
+  const link = "flex min-h-11 items-center rounded-md px-2 hover:bg-panel sm:px-3";
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink bg-bg">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <div className="wrap flex h-16 items-center justify-between">
-        <a href="/" className="flex min-h-11 items-center font-display text-xl">
+        <a href="/" className="flex min-h-11 items-center font-bold tracking-tight [font-stretch:118%]">
           <span className="sm:hidden" aria-hidden="true">RO</span>
           <span className="sr-only sm:not-sr-only">{site.name}</span>
         </a>

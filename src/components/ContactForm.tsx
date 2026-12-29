@@ -45,7 +45,7 @@ export function ContactForm() {
         <input className="field" name="email" type="email" autoComplete="email" maxLength={200} required />
       </label>
       <label className="font-medium sm:col-span-2">
-        Subject <span className="font-normal">(optional)</span>
+        Subject <span className="font-normal text-muted">(optional)</span>
         <input className="field" name="subject" maxLength={150} />
       </label>
       <label className="font-medium sm:col-span-2">
@@ -62,7 +62,7 @@ export function ContactForm() {
         <div role="status" className="mt-4 min-h-6">
           {status === "sent" && <p className="font-medium">Thanks! Your message was sent.</p>}
           {status === "error" && (
-            <p className="font-semibold">
+            <p className="font-medium text-accent">
               {error} You can also email me at{" "}
               <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.
             </p>

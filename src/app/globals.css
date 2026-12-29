@@ -1,27 +1,24 @@
 @import "tailwindcss";
 
-/* Colors come from printed record sleeves: flat ink on card. */
 :root {
   color-scheme: light;
-  --bg: #fbfbf9;
-  --panel: #ecebe6;
-  --ink: #191713;
-  --muted: #57524a;
-  --line: #c9c5bb;
-  --sleeve: #e8b92e;
-  --sleeve-title: #191713;
-  --back: #a3c4b4;
+  --bg: #dde0e2;
+  --panel: #eceef0;
+  --ink: #15181b;
+  --muted: #4b5359;
+  --line: #b9bfc4;
+  --accent: #b8270f;
+  --on-accent: #ffffff;
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #1b1814;
-  --panel: #2a2620;
-  --ink: #f4ecdc;
-  --muted: #b8ae9d;
-  --line: #4a4338;
-  --sleeve: #64231a;
-  --sleeve-title: #f0c443;
-  --back: #21433b;
+  --bg: #121416;
+  --panel: #1c1f22;
+  --ink: #eceef0;
+  --muted: #a3abb2;
+  --line: #363b40;
+  --accent: #ff6a4d;
+  --on-accent: #15181b;
 }
 
 @theme inline {
@@ -30,11 +27,9 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-sleeve: var(--sleeve);
-  --color-sleeve-title: var(--sleeve-title);
-  --color-back: var(--back);
-  --font-sans: var(--font-franklin), system-ui, sans-serif;
-  --font-display: var(--font-caprasimo), Georgia, serif;
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
   --font-lcd: var(--font-vt323), monospace;
 }
 
@@ -46,14 +41,15 @@
     @apply bg-bg text-ink font-sans antialiased;
   }
   h1, h2, h3 {
+    font-stretch: 118%;
     text-wrap: balance;
-    @apply font-display font-normal;
+    @apply font-bold tracking-tight;
   }
   p {
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
 }
@@ -63,53 +59,76 @@
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
   .btn {
-    @apply inline-flex min-h-11 items-center border-2 border-ink px-5 font-semibold transition-colors hover:bg-ink hover:text-bg;
+    @apply inline-flex min-h-11 items-center rounded-md border border-ink px-5 font-semibold transition-colors hover:bg-ink hover:text-bg;
   }
   .btn-primary {
-    @apply bg-ink text-bg hover:bg-transparent hover:text-ink;
+    @apply border-accent bg-accent text-on-accent hover:border-ink;
   }
   .link {
-    @apply underline decoration-current decoration-1 underline-offset-4 hover:decoration-3;
+    @apply underline decoration-line decoration-2 underline-offset-4 hover:decoration-accent;
   }
   .field {
-    @apply mt-1.5 block w-full border-2 border-ink bg-bg px-3.5 py-2.5 font-normal text-ink;
+    @apply mt-1.5 block w-full rounded-md border border-muted bg-panel px-3.5 py-2.5 font-normal text-ink;
   }
 }
 
 @layer components {
-  /* The sampler is the same putty plastic in both themes. */
+  /* The hardware stays dark in both themes. */
   .deck {
-    background: #d3d0c6;
-    color: #191713;
-    @apply rounded-md border-2 border-[#191713] p-4 sm:p-6;
+    background: linear-gradient(#34393e, #24282c);
+    box-shadow: inset 0 1px 0 #ffffff26, 0 24px 48px -24px #00000080;
+    @apply rounded-xl p-4 sm:p-5;
   }
   .lcd {
-    background: #a9b98a;
-    @apply font-lcd border-2 border-[#191713] px-3 py-1.5 text-2xl leading-none;
+    background: #a9c3b4;
+    color: #17251d;
+    box-shadow: inset 0 2px 8px #00000059;
+    @apply font-lcd rounded-sm px-3 py-1.5 text-2xl leading-none;
   }
   .pad {
+    background: linear-gradient(#5b6268, #474d53);
+    box-shadow: inset 0 1px 0 #ffffff33, 0 4px 0 #15181b;
     touch-action: manipulation;
-    @apply flex cursor-pointer flex-col gap-1 text-left text-xs font-semibold select-none;
+    @apply flex aspect-square cursor-pointer items-end rounded-md p-2 text-left text-xs font-medium text-white select-none sm:text-sm;
   }
   .pad:focus-visible {
-    outline-color: #191713;
+    outline-color: #ffffff;
   }
-  /* Labels are printed on the case, above each pad. */
-  .pad::after {
-    content: "";
-    background: #4a4740;
-    border-bottom: 5px solid #2b2924;
-    @apply block aspect-square w-full rounded-[3px];
-  }
-  .pad[data-on="true"]::after {
-    background: #d8432b;
-    border-bottom-width: 1px;
+  .pad[data-on="true"] {
+    background: linear-gradient(#ff7a5e, #e8573a);
+    box-shadow: 0 0 28px #ff6a4d99, 0 1px 0 #15181b;
+    color: #15181b;
+    transform: translateY(3px);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .pad {
+    transition: background 160ms, box-shadow 160ms, transform 60ms;
+  }
   /* Smooth movement between pages, in browsers that support it. */
   @view-transition {
     navigation: auto;
+  }
+  .tile img {
+    transition: scale 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tile:hover img {
+    scale: 1.03;
+  }
+  /* Tiles settle in as they scroll into view. */
+  @supports (animation-timeline: view()) {
+    .tile {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.3;
+    translate: 0 2rem;
   }
 }
