@@ -30,20 +30,20 @@ export function ProjectTile({ project, large = false, className = "" }: Props) {
         </div>
       )}
       <div className="pt-3.5">
-          <h3 className={large ? "text-2xl sm:text-3xl" : "text-xl"}>
-            {slug in caseStudies ? (
-              // The link covers the whole tile.
-              <a
-                href={`/work/${slug}`}
-                className="decoration-accent-ink decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0"
-              >
-                {name}
-              </a>
-            ) : (
-              name
-            )}
-          </h3>
-          <p className="mt-0.5 text-sm text-muted">{status}</p>
+        <h3 className={large ? "text-2xl sm:text-3xl" : "text-xl"}>
+          {slug in caseStudies ? (
+            // The link covers the whole tile.
+            <a
+              href={`/work/${slug}`}
+              className="decoration-accent-ink decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0"
+            >
+              {name}
+            </a>
+          ) : (
+            name
+          )}
+        </h3>
+        <p className="mt-0.5 text-sm text-muted">{status}</p>
         <p className={`mt-2 text-muted ${large ? "text-lg" : ""}`}>{summary}</p>
       </div>
     </article>
